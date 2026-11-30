@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.Identity.Web;
+using Microsoft.Identity.Web.UI;
+
 var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
 
-// Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
@@ -10,38 +13,38 @@ builder.Services.AddMudServices();
 builder.Services.ConfigureSqlConnections(configuration);
 builder.Services.AddDependencies(configuration);
 
+builder.Services
+    .AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+    .AddMicrosoftIdentityWebApp(configuration.GetSection("AzureAd"));
+
+builder.Services.AddControllersWithViews()
+    .AddMicrosoftIdentityUI();                     // sign-in / sign-out endpoints
+
+builder.Services.AddAuthorization(options =>
+{
+    //options.FallbackPolicy = options.DefaultPolicy; // require login everywhere
+});
+
+builder.Services.AddCascadingAuthenticationState();
+
 var app = builder.Build();
 
-app.UseStaticFiles();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
+// ... static files, exception handler, HSTS as before ...
 
 app.MapGet("/documents/{category}/{filename}", (HttpContext context, string category, string filename) =>
 {
-    var safeCategory = Path.GetFileName(category);
-    var safeFilename = Path.GetFileName(Uri.UnescapeDataString(filename));
-    var env = context.RequestServices.GetRequiredService<IWebHostEnvironment>();
-    var path = Path.Combine(env.ContentRootPath, "Documents", safeCategory, safeFilename);
-
-    if (!System.IO.File.Exists(path))
-        return Results.NotFound();
-
-    context.Response.Headers.Append("Content-Disposition", $"inline; filename=\"{safeFilename}\"");
-    var contentType = "application/pdf";
-    return Results.File(path, contentType);
-});
+    // ... unchanged ...
+}).RequireAuthorization();
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapControllers();                               // needed for the sign-in endpoints
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

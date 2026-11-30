@@ -1,29 +1,46 @@
 ﻿@page "/"
+@attribute [AllowAnonymous]
 @inherits MyMMBasePageClass
 
 <PageTitle>Manufacturer Manager</PageTitle>
 
-<MudText Typo="Typo.h3">Hello team!</MudText>
+<AuthorizeView>
+    <Authorized>
 
-<MudText Typo="Typo.body1">Welcome to your new Manufacturer app.</MudText>
+        <MudText Typo="Typo.h3">Hello team!</MudText>
 
-<div class="my-1"></div>
+        <MudText Typo="Typo.body1">Welcome to your new Manufacturer app.</MudText>
 
-<MudText Typo="Typo.h3">My MMs</MudText>
+        <div class="my-1"></div>
 
-@if (MyMMs is null)
-{
-    <LoadingMessageComponent ValueToShow="@MyMMPlural" />
-    return;
-}
+        <MudText Typo="Typo.h3">My MMs</MudText>
 
-@if (MyMMs.Count() == 0)
-{
-    <NoResultsComponent ObjectType="@MyMMPlural" />
-    return;
-}
+        @if (MyMMs is null)
+        {
+            <LoadingMessageComponent ValueToShow="@MyMMPlural" />
+            return;
+        }
 
-<MudText Typo="Typo.body1">Here are your currently active MyMMs:</MudText>
+        @if (MyMMs.Count() == 0)
+        {
+            <NoResultsComponent ObjectType="@MyMMPlural" />
+            return;
+        }
+
+        <MudText Typo="Typo.body1">Here are your currently active MyMMs:</MudText>
 
 
-<MyMMGridViewComponent MyMMs="@MyMMs" />
+        <MyMMGridViewComponent MyMMs="@MyMMs" />
+
+    </Authorized>
+    <NotAuthorized>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   OnClick="SignIn">
+            Login
+        </MudButton>
+    </NotAuthorized>
+    
+</AuthorizeView>
+
+

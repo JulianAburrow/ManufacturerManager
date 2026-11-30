@@ -1,7 +1,11 @@
+using Microsoft.AspNetCore.Components.Authorization;
+
 namespace MMUserInterface.Components.Pages;
 
 public partial class Home
 {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
         MyMMs = await MyMMQueryHandler.GetMyMMsForHomePageAsync();
@@ -17,4 +21,9 @@ public partial class Home
             GetHomeBreadcrumbItem(isDisabled: true)
         ]);
     }
+
+    private void SignIn() =>
+        Navigation.NavigateTo(
+            "MicrosoftIdentity/Account/SignIn?prompt=select_account",
+            forceLoad: true);
 }

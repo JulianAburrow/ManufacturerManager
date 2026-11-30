@@ -1,4 +1,5 @@
-﻿@inherits LayoutComponentBase
+﻿@using MMUserInterface.Components.Pages
+@inherits LayoutComponentBase
 
 <MudThemeProvider Theme="ActiveTheme" />
 <MudDialogProvider />
@@ -19,13 +20,16 @@
                                Color="Color.Inherit"
                                OnClick="SaveToMyMM" />
             </MudTooltip>
-            <MudPaper Style="width: 400px">
+            <MudPaper Style="width: 450px">
                 <MudSelect T="string" Value="CurrentTheme" ValueChanged="OnThemeChanged">
                     <MudSelectItem T="string" Value="@ThemeEnum.Standard.ToString()">Standard</MudSelectItem>
                     <MudSelectItem T="string" Value="@ThemeEnum.Large.ToString()">Large</MudSelectItem>
                     <MudSelectItem T="string" Value="@ThemeEnum.ExtraLarge.ToString()">Extra Large</MudSelectItem>
                 </MudSelect>
             </MudPaper>
+            <div style="margin-left: 50px; width: 650px">
+                <LoginDisplay />
+            </div>
         </MudAppBar>
         <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
             <NavMenu />

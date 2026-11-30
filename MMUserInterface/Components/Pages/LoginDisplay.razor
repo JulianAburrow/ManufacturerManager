@@ -1,0 +1,9 @@
+﻿@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <Authorized>
+        @context.User.Identity?.Name
+        <MudButton Variant="Variant.Text" OnClick="SignOut">Log out</MudButton>
+    </Authorized>
+</AuthorizeView>
+
