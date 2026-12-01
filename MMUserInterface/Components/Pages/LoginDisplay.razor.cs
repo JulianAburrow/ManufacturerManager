@@ -5,7 +5,7 @@ public partial class LoginDisplay
     private void SignOut()
     {
         Navigation.NavigateTo(
-            "MicrosoftIdentity/Account/SignOut?postLogoutRedirectUri=/logged-out",
-            true);
+            "MicrosoftIdentity/Account/SignOut?postLogoutRedirectUri=/",
+            forceLoad: true);
     }        
 }

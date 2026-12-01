@@ -15,7 +15,12 @@ builder.Services.AddDependencies(configuration);
 
 builder.Services
     .AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-    .AddMicrosoftIdentityWebApp(configuration.GetSection("AzureAd"));
+    .AddMicrosoftIdentityWebApp(options =>
+    {
+        configuration.Bind("AzureAd", options);
+
+        options.SignedOutRedirectUri = "/";
+    });
 
 builder.Services.AddControllersWithViews()
     .AddMicrosoftIdentityUI();                     // sign-in / sign-out endpoints
