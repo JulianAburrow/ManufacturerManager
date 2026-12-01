@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.UI;
@@ -25,21 +27,11 @@ builder.Services
 builder.Services.AddControllersWithViews()
     .AddMicrosoftIdentityUI();                     // sign-in / sign-out endpoints
 
-builder.Services.AddAuthorization(options =>
-{
-    //options.FallbackPolicy = options.DefaultPolicy; // require login everywhere
-});
+builder.Services.AddAuthorization();
 
 builder.Services.AddCascadingAuthenticationState();
 
 var app = builder.Build();
-
-// ... static files, exception handler, HSTS as before ...
-
-app.MapGet("/documents/{category}/{filename}", (HttpContext context, string category, string filename) =>
-{
-    // ... unchanged ...
-}).RequireAuthorization();
 
 app.UseHttpsRedirection();
 
@@ -49,6 +41,9 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapControllers();                               // needed for the sign-in endpoints
+app.MapGet("/signout", () => Results.SignOut(
+    new AuthenticationProperties { RedirectUri = "/" },
+    [CookieAuthenticationDefaults.AuthenticationScheme, OpenIdConnectDefaults.AuthenticationScheme]));
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
