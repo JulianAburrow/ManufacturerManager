@@ -2,8 +2,14 @@
 
 <AuthorizeView>
     <Authorized>
-        @context.User.Identity?.Name
-        <MudButton Variant="Variant.Text" OnClick="SignOut">Log out</MudButton>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+            <MudText>@context.User.Identity?.Name</MudText>
+
+            <MudButton Variant="Variant.Text"
+                       OnClick="SignOut">
+                Log out
+            </MudButton>
+        </MudStack>
     </Authorized>
 </AuthorizeView>
 
