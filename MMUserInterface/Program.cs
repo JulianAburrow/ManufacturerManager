@@ -27,11 +27,28 @@ builder.Services
 builder.Services.AddControllersWithViews()
     .AddMicrosoftIdentityUI();                     // sign-in / sign-out endpoints
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    //options.FallbackPolicy = options.DefaultPolicy; // require login everywhere
+});
 
 builder.Services.AddCascadingAuthenticationState();
 
 var app = builder.Build();
+
+app.MapGet("/documents/{category}/{filename}", (HttpContext context, string category, string filename)
+{
+    var safeCategory = Path.GetFileName(category);
+    var safeFilename = Path.GetFileName(Uri.UnescapeDataString(filename));
+    var env = context.RequestServices.GetRequiredService<IWebHostEnvironment>();
+    var path = Path.Combine(env.ContentRootPath, "Documents", safeCategory, safeFilename);
+
+    if (!System.IO.File.Exists(path))
+        return Results.NotFound();
+
+    context.Response.Headers.Append("Content-Disposition", $"inline; filename=\"{safeFilename}\"");
+    var contentType = "application/pdf";
+});
 
 app.UseHttpsRedirection();
 
@@ -41,9 +58,6 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapControllers();                               // needed for the sign-in endpoints
-app.MapGet("/signout", () => Results.SignOut(
-    new AuthenticationProperties { RedirectUri = "/" },
-    [CookieAuthenticationDefaults.AuthenticationScheme, OpenIdConnectDefaults.AuthenticationScheme]));
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
