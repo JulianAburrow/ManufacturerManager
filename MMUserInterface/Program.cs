@@ -1,3 +1,5 @@
+using Azure.Monitor.OpenTelemetry.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
@@ -9,6 +11,15 @@ builder.Services.AddRazorComponents()
 builder.Services.AddMudServices();
 builder.Services.ConfigureSqlConnections(configuration);
 builder.Services.AddDependencies(configuration);
+
+var appinsightsConnection = builder.Configuration["Azuremonitor:ConnectionString"];
+if (!string.IsNullOrWhiteSpace(appinsightsConnection))
+{
+    builder.Services.AddOpenTelemetry().UseAzureMonitor(options =>
+    {
+        options.ConnectionString = appinsightsConnection;
+    });
+}
 
 var app = builder.Build();
 

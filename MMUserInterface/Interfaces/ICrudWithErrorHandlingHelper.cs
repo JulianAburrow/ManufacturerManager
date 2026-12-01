@@ -5,5 +5,6 @@ public interface ICrudWithErrorHandlingHelper
     Task<bool> ExecuteWithErrorHandling(
         Func<Task> action,
         string successMessage,
-        string errorMessage);
+        string errorMessage,
+        string operation = "");
 }

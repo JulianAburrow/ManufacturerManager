@@ -1,30 +1,43 @@
-﻿namespace MMUserInterface.Helpers;
+﻿using System.Runtime.CompilerServices;
 
-public class CrudWithErrorHandlingHelper(ISnackbar snackbar, IErrorCommandHandler errorCommandHandler) : ICrudWithErrorHandlingHelper
+namespace MMUserInterface.Helpers;
+
+public class CrudWithErrorHandlingHelper(
+    ISnackbar snackbar,
+    IErrorCommandHandler errorCommandHandler,
+    ILogger<CrudWithErrorHandlingHelper> logger) : ICrudWithErrorHandlingHelper
 {
-    private readonly ISnackbar _snackbar = snackbar;
-    private readonly IErrorCommandHandler _errorCommandHandler = errorCommandHandler;
-
     public async Task<bool> ExecuteWithErrorHandling(
         Func<Task> action,
         string successMessage,
-        string errorMessage)
+        string errorMessage,
+        [CallerMemberName] string operation = "")
     {
-        var success = false;
-
         try
         {
+            throw new Exception("Test exception for error handling");
+
             await action();
-            _snackbar.Add(successMessage, Severity.Success);
-            success = true;
+            snackbar.Add(successMessage, Severity.Success);
+            return true;
         }
         catch (Exception ex)
         {
-            await _errorCommandHandler.CreateErrorAsync(ex);
-            _snackbar.Add(errorMessage, Severity.Error);
-            success = false;
-        }
+            // 1. Log first, so it is recorded even if step 2 fails
+            logger.LogError(ex, "Operation {Operation} failed: {ErrorMessage}", operation, errorMessage);
 
-        return success;
+            // 2. Your existing database error log, guarded so it can't mask the original error
+            try
+            {
+                await errorCommandHandler.CreateErrorAsync(ex);
+            }
+            catch (Exception loggingEx)
+            {
+                logger.LogError(loggingEx, "Failed to write error record to the database");
+            }
+
+            snackbar.Add(errorMessage, Severity.Error);
+            return false;
+        }
     }
 }
