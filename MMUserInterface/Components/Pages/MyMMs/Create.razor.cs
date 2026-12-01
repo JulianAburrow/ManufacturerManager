@@ -26,7 +26,7 @@ public partial class Create
         ]);
     }
 
-    private async Task CreateMyMM()
+    private async Task CreateMyMMAsync()
     {
         CopyDisplayModelToModel();
 

@@ -8,7 +8,7 @@
     <CategeoryExistsComponent CategoryName="@CategoryDisplayModel.Name" />
 }
 
-<EditForm Model="@CategoryDisplayModel" OnValidSubmit="CreateCategory">
+<EditForm Model="@CategoryDisplayModel" OnValidSubmit="CreateCategoryAsync">
     <DataAnnotationsValidator />
     <ValidationSummary />
 

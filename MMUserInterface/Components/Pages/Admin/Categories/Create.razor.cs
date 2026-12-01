@@ -13,7 +13,7 @@ public partial class Create
         ]);
     }
 
-    private async Task CreateCategory()
+    private async Task CreateCategoryAsync()
     {
         CopyDisplayModelToModel();
 

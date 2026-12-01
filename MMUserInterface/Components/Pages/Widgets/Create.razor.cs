@@ -50,7 +50,7 @@ public partial class Create
         ]);
     }
 
-    private async Task CreateWidget()
+    private async Task CreateWidgetAsync()
     {
         OkToProceed = !ColourJustificationMissingWhenRequired(WidgetDisplayModel);
 
