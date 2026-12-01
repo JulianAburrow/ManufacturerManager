@@ -24,7 +24,7 @@ public partial class Create
         ]);
     }
 
-    private async Task CreateManufacturer()
+    private async Task CreateManufacturerAsync()
     {
         CopyDisplayModelToModel();
 

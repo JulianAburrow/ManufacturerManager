@@ -13,7 +13,7 @@ public partial class Create
         ]);
     }
 
-    private async Task CreateColour()
+    private async Task CreateColourAsync()
     {
         CopyDisplayModelToModel();
 
