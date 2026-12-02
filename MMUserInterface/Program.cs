@@ -23,6 +23,12 @@ if (!string.IsNullOrWhiteSpace(appinsightsConnection))
 
 var app = builder.Build();
 
+app.MapGet("/test", (ILogger<Program> logger) =>
+{
+    logger.LogWarning("Test warning from local API"); // Use Warning first to bypass log-level filtering
+    return "OK";
+});
+
 app.UseStaticFiles();
 
 // Configure the HTTP request pipeline.
