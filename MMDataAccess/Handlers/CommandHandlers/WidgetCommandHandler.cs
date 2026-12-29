@@ -5,6 +5,7 @@ public class WidgetCommandHandler(IDbContextFactory<ManufacturerManagerContext> 
     public async Task CreateWidgetAsync(WidgetModel widget)
     {
         await using var context = await manufacturerManagerContextFactory.CreateDbContextAsync();
+        widget.LastUpdated = DateTime.Now;
         context.Widgets.Add(widget);
         await context.SaveChangesAsync();
     }
@@ -33,6 +34,7 @@ public class WidgetCommandHandler(IDbContextFactory<ManufacturerManagerContext> 
         widgetToUpdate.CostPrice = widget.CostPrice;
         widgetToUpdate.RetailPrice = widget.RetailPrice;
         widgetToUpdate.StockLevel = widget.StockLevel;
+        widgetToUpdate.LastUpdated = DateTime.Now;
 
         await context.SaveChangesAsync();
     }

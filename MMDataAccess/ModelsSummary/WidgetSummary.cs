@@ -15,4 +15,6 @@ public class WidgetSummary
     public int StockLevel { get; set; }
 
     public string? StatusName { get; set; }
+
+    public DateTime? LastUpdated { get; set; }
 }

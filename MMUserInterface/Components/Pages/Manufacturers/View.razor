@@ -22,6 +22,7 @@
 
             <MudText><b>Name:</b> @ManufacturerModel.Name</MudText>
             <MudText><b>Status:</b> @ManufacturerModel.Status.StatusName</MudText>
+            <MudText><b>Last Updated:</b> @(ManufacturerModel.LastUpdated?.ToString("dd/MM/yyyy") ?? "Unknown")</MudText>
 
             <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
                 <MudButton Variant="Variant.Filled"
