@@ -24,6 +24,7 @@
                 <MudField Label="Cost Price">£@WidgetModel.CostPrice</MudField>
                 <MudField Label="Retail Price">£@WidgetModel.RetailPrice</MudField>
                 <MudField Label="Stock Level">@WidgetModel.StockLevel</MudField>
+                <MudField Label="Last Updated">@(WidgetModel.LastUpdated?.ToString("dd/MM/yyyy") ?? "Unknown")</MudField>
                 </MudCardContent>
             <MudCardActions>
 

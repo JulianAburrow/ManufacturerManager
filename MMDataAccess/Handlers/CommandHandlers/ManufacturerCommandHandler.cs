@@ -5,6 +5,7 @@ public class ManufacturerCommandHandler(IDbContextFactory<ManufacturerManagerCon
     public async Task CreateManufacturerAsync(ManufacturerModel manufacturer)
     {
         await using var context = await manufacturerManagerContextFactory.CreateDbContextAsync();
+        manufacturer.LastUpdated = DateTime.Now;
         context.Manufacturers.Add(manufacturer);
         await context.SaveChangesAsync();
     }
@@ -31,6 +32,7 @@ public class ManufacturerCommandHandler(IDbContextFactory<ManufacturerManagerCon
 
         manufacturerToUpdate.Name = manufacturer.Name;
         manufacturerToUpdate.StatusId = manufacturer.StatusId;
+        manufacturerToUpdate.LastUpdated = DateTime.Now;
 
         if (manufacturer.StatusId == (int)PublicEnums.ManufacturerStatusEnum.Inactive)
         {
@@ -41,6 +43,7 @@ public class ManufacturerCommandHandler(IDbContextFactory<ManufacturerManagerCon
             foreach (var widget in widgets)
             {
                 widget.StatusId = (int)PublicEnums.WidgetStatusEnum.Inactive;
+                widget.LastUpdated = DateTime.Now;
             }
         }
 
