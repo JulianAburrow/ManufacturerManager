@@ -82,21 +82,75 @@ public class ManufacturerCommandTests
 
         updatedWidget.StatusId.Should().Be((int)PublicEnums.WidgetStatusEnum.Inactive);
     }
-
     [Fact]
     public async Task UpdateManufacturer_UpdatesManufacturer()
     {
-        await using var _manufacturerManagerContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
-        var newManufacturer = "AceWidgets";
+        // Arrange
+        var manufacturer = _testManufacturers[2];
+        var newManufacturerName = "AceWidgets";
 
-        _manufacturerManagerContext.Manufacturers.Add(_testManufacturers[2]);
-        await _manufacturerManagerContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+        await using (var seedContext =
+            await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
+        {
+            seedContext.Manufacturers.Add(manufacturer);
 
-        var manufacturerToUpdate = _manufacturerManagerContext.Manufacturers.First(m => m.ManufacturerId == _testManufacturers[2].ManufacturerId);
-        manufacturerToUpdate.Name = newManufacturer;
-        await _manufacturerCommandHandler.UpdateManufacturerAsync(manufacturerToUpdate);
+            await seedContext.SaveChangesAsync(
+                TestContext.Current.CancellationToken);
+        }
 
-        var updatedManufacturer = _manufacturerManagerContext.Manufacturers.First(m => m.ManufacturerId == _testManufacturers[2].ManufacturerId);
-        updatedManufacturer.Name.Should().Be(newManufacturer);
+        // Act
+        manufacturer.Name = newManufacturerName;
+
+        await _manufacturerCommandHandler.UpdateManufacturerAsync(manufacturer);
+
+        // Assert
+        await using var assertContext =
+            await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
+
+        var updatedManufacturer = await assertContext.Manufacturers
+            .AsNoTracking()
+            .SingleAsync(
+                m => m.ManufacturerId == manufacturer.ManufacturerId,
+                TestContext.Current.CancellationToken);
+
+        updatedManufacturer.Name.Should().Be(newManufacturerName);
     }
+
+    [Fact]
+    public async Task UpdateManufacturer_UpdatesLastUpdated()
+    {
+        // Arrange
+        var manufacturer = _testManufacturers[0];
+
+        var originalDate = DateTime.Now.AddDays(-1);
+
+        manufacturer.LastUpdated = originalDate;
+
+        await using (var seedContext =
+            await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
+        {
+            seedContext.Manufacturers.Add(manufacturer);
+
+            await seedContext.SaveChangesAsync(
+                TestContext.Current.CancellationToken);
+        }
+
+        // Act
+        manufacturer.Name = "Updated Manufacturer";
+
+        await _manufacturerCommandHandler.UpdateManufacturerAsync(manufacturer);
+
+        // Assert using a fresh context
+        await using var assertContext =
+            await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
+
+        var updatedManufacturer = await assertContext.Manufacturers
+            .AsNoTracking()
+            .SingleAsync(m => m.ManufacturerId == manufacturer.ManufacturerId, TestContext.Current.CancellationToken);
+
+        updatedManufacturer.LastUpdated.Should().NotBeNull();
+
+        updatedManufacturer.LastUpdated.Should().BeAfter(originalDate);
+    }
+
 }

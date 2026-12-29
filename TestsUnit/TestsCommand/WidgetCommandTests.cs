@@ -49,17 +49,59 @@ public class WidgetCommandTests
     [Fact]
     public async Task UpdateWidget_UpdatesWidget()
     {
-        await using var _manufacturerManagerContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
-        var newWidget = "AcmeWidget";
+        var widget = _testWidgets[1];
+        var newWidgetName = "NewWidgeName";
 
-        _manufacturerManagerContext.Widgets.Add(_testWidgets[0]);
-        await _manufacturerManagerContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+        await using (var seedContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
+        {
+            seedContext.Widgets.Add(widget);
 
-        var widgetToUpdate = _manufacturerManagerContext.Widgets.First(w => w.WidgetId == _testWidgets[0].WidgetId);
-        widgetToUpdate.Name = newWidget;
-        await _widgetCommandHandler.UpdateWidgetAsync(widgetToUpdate);
+            await seedContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
 
-        var updatedWidget = _manufacturerManagerContext.Widgets.First(w => w.WidgetId == _testWidgets[0].WidgetId);
-        updatedWidget.Name.Should().Be(newWidget);
+        widget.Name = newWidgetName;
+
+        await _widgetCommandHandler.UpdateWidgetAsync(widget);
+
+        await using var assertContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
+
+        var updatedWidget = await assertContext.Widgets
+            .AsNoTracking()
+            .SingleAsync(
+                w => w.WidgetId == widget.WidgetId, TestContext.Current.CancellationToken);
+
+        updatedWidget.Name.Should().Be(newWidgetName);
+    }
+
+    [Fact]
+    public async Task UpdateWidget_UpdatesLastUpdated()
+    {
+        var widget = _testWidgets[0];
+
+        var originalDate = DateTime.Now.AddDays(-1);
+
+        widget.LastUpdated = originalDate;
+
+        await using (var seedContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
+        {
+            seedContext.Widgets.Add(widget);
+
+            await seedContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        widget.Name = "Updated Widget";
+
+        await _widgetCommandHandler.UpdateWidgetAsync(widget);
+
+        await using var assertContext =
+            await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken);
+
+        var updatedWidget = await assertContext.Widgets
+            .AsNoTracking()
+            .SingleAsync(w => w.WidgetId == widget.WidgetId, TestContext.Current.CancellationToken);
+
+        updatedWidget.LastUpdated.Should().NotBeNull();
+
+        updatedWidget.LastUpdated.Should().BeAfter(originalDate);
     }
 }
