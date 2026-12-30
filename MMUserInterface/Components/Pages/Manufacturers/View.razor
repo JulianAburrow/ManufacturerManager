@@ -3,57 +3,59 @@
 
 <PageTitle>View Manufacturer</PageTitle>
 
-<MudContainer Class="mt-1 px-8" MaxWidth="MaxWidth.False">
+@if (!_isLoaded)
+{
+    <LoadingMessageComponent ValueToShow="@(_entityNotFound
+                                                ? ManufacturerNotFoundMessage
+                                                : LoadingManufacturerMessage)"
+                                IsLoading="@(ManufacturerModel.ManufacturerId != 0)" />
+    return;
+}
 
-    @if (!_isLoaded)
-    {
-        <LoadingMessageComponent ValueToShow="@(_entityNotFound
-                                                    ? ManufacturerNotFoundMessage
-                                                    : LoadingManufacturerMessage)"
-                                 IsLoading="@(ManufacturerModel.ManufacturerId != 0)" />
-        return;
-    }
+<MudGrid>
+    <MudItem sm="7">
+        <MudCard>
+            <MudCardContent>
+                <MudField Label="Name">@ManufacturerModel.Name</MudField>
+                <MudField Label="Description">@ManufacturerModel.Description</MudField>
+                <MudField Label="Marketing Information">@ManufacturerModel.MarketingInformation</MudField>
+                <MudField Label="Status">@ManufacturerModel.Status.StatusName</MudField>
+                <MudField Label="Last Updated">@(ManufacturerModel.LastUpdated?.ToString("dd/MM/yyyy") ?? "Unknown")</MudField>
+            </MudCardContent>
+            <MudCardActions>
 
-    <MudPaper Class="p-4">
+                <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
 
-        <MudStack Spacing="2">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Edit"
+                               Href=@($"/manufacturer/edit/{ManufacturerModel.ManufacturerId}")>
+                        Edit
+                    </MudButton>
 
-            <MudText Typo="Typo.h5">Manufacturer Details</MudText>
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Default"
+                               StartIcon="@Icons.Material.Filled.ArrowBack"
+                               Href="/manufacturers/index">
+                        Back to List
+                    </MudButton>
 
-            <MudText><b>Name:</b> @ManufacturerModel.Name</MudText>
-            <MudText><b>Status:</b> @ManufacturerModel.Status.StatusName</MudText>
-            <MudText><b>Last Updated:</b> @(ManufacturerModel.LastUpdated?.ToString("dd/MM/yyyy") ?? "Unknown")</MudText>
+                </MudStack>
 
-            <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
-                <MudButton Variant="Variant.Filled"
-                           Color="Color.Primary"
-                           StartIcon="@Icons.Material.Filled.Edit"
-                           Href=@($"/manufacturer/edit/{ManufacturerModel.ManufacturerId}")>
-                    Edit
-                </MudButton>
+            </MudCardActions>
 
-                <MudButton Variant="Variant.Outlined"
-                           Color="Color.Default"
-                           StartIcon="@Icons.Material.Filled.ArrowBack"
-                           Href="/manufacturers/index">
-                    Back to List
-                </MudButton>
-            </MudStack>
+        </MudCard>
+    </MudItem>
+</MudGrid>
 
-        </MudStack>
+<MudDivider Class="my-4" />
 
-    </MudPaper>
+@if (!ManufacturerModel.Widgets.Any())
+{
+    <MudText Typo="Typo.h6">@ManufacturerModel.Name has no widgets.</MudText>
+    return;
+}
 
-    <MudDivider Class="my-4" />
+<MudText Typo="Typo.h6" GutterBottom="true">Widgets for @ManufacturerModel.Name</MudText>
 
-    @if (!ManufacturerModel.Widgets.Any())
-    {
-        <MudText Typo="Typo.h6">@ManufacturerModel.Name has no widgets.</MudText>
-        return;
-    }
-
-    <MudText Typo="Typo.h6" GutterBottom="true">Widgets for @ManufacturerModel.Name</MudText>
-
-    <WidgetGridViewComponent Widgets="@WidgetsForManufacturer" />
-
-</MudContainer>
+<WidgetGridViewComponent Widgets="@WidgetsForManufacturer" />

@@ -18,6 +18,8 @@
             <MudCardContent>
                 <MudField Label="Name">@WidgetModel.Name</MudField>
                 <MudField Label="Manufacturer">@WidgetModel.Manufacturer.Name</MudField>
+                <MudField Label="Description">@WidgetModel.Description</MudField>
+                <MudField Label="Marketing Information">@WidgetModel.MarketingInformation</MudField>
                 <MudField Label="Colour">@(WidgetModel.Colour != null ? WidgetModel.Colour.Name : "Not specified")</MudField>
                 <MudField Label="Colour Justification">@(WidgetModel.ColourJustification != null ? WidgetModel.ColourJustification.Justification : "Not specified")</MudField>
                 <MudField Label="Status">@WidgetModel.Status.StatusName</MudField>
@@ -25,7 +27,7 @@
                 <MudField Label="Retail Price">£@WidgetModel.RetailPrice</MudField>
                 <MudField Label="Stock Level">@WidgetModel.StockLevel</MudField>
                 <MudField Label="Last Updated">@(WidgetModel.LastUpdated?.ToString("dd/MM/yyyy") ?? "Unknown")</MudField>
-                </MudCardContent>
+            </MudCardContent>
             <MudCardActions>
 
                 <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">

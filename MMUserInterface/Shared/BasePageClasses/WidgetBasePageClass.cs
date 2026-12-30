@@ -62,6 +62,8 @@ public abstract class WidgetBasePageClass : BasePageClass
         WidgetModel.CostPrice = WidgetDisplayModel.CostPrice;
         WidgetModel.RetailPrice = WidgetDisplayModel.RetailPrice;
         WidgetModel.StockLevel = WidgetDisplayModel.StockLevel;
+        WidgetModel.Description = WidgetDisplayModel.Description;
+        WidgetModel.MarketingInformation = WidgetDisplayModel.MarketingInformation;
     }
 
     protected void CopyModelToDisplayModel()
@@ -80,6 +82,8 @@ public abstract class WidgetBasePageClass : BasePageClass
         WidgetDisplayModel.CostPrice = WidgetModel.CostPrice;
         WidgetDisplayModel.RetailPrice = WidgetModel.RetailPrice;
         WidgetDisplayModel.StockLevel = WidgetModel.StockLevel;
+        WidgetDisplayModel.Description = WidgetModel.Description;
+        WidgetDisplayModel.MarketingInformation = WidgetModel.MarketingInformation;
     }
 
     protected BreadcrumbItem GetWidgetHomeBreadcrumbItem(bool isDisabled = false)

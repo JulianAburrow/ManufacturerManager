@@ -20,6 +20,10 @@ public class WidgetModel
 
     public int StockLevel {  get; set; }
 
+    public string? Description { get; set; }
+
+    public string? MarketingInformation { get; set; }
+
     public DateTime? LastUpdated { get; set; }
 
     public ManufacturerModel Manufacturer { get; set; } = null!;

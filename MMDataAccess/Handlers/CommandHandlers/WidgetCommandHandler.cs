@@ -34,6 +34,8 @@ public class WidgetCommandHandler(IDbContextFactory<ManufacturerManagerContext> 
         widgetToUpdate.CostPrice = widget.CostPrice;
         widgetToUpdate.RetailPrice = widget.RetailPrice;
         widgetToUpdate.StockLevel = widget.StockLevel;
+        widgetToUpdate.Description = widget.Description;
+        widgetToUpdate.MarketingInformation = widget.MarketingInformation;
         widgetToUpdate.LastUpdated = DateTime.Now;
 
         await context.SaveChangesAsync();

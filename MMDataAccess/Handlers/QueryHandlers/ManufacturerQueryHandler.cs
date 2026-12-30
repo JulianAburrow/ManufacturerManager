@@ -26,7 +26,6 @@ public class ManufacturerQueryHandler(IDbContextFactory<ManufacturerManagerConte
                 Name = m.Name,
                 StatusName = m.Status.StatusName,
                 WidgetCount = m.Widgets.Count(),
-                LastUpdated = m.LastUpdated,
             })
             .OrderBy(m => m.Name)
             .AsNoTracking()

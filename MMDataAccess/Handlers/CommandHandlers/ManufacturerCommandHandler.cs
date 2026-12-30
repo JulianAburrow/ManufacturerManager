@@ -32,6 +32,8 @@ public class ManufacturerCommandHandler(IDbContextFactory<ManufacturerManagerCon
 
         manufacturerToUpdate.Name = manufacturer.Name;
         manufacturerToUpdate.StatusId = manufacturer.StatusId;
+        manufacturerToUpdate.Description = manufacturer.Description;
+        manufacturerToUpdate.MarketingInformation = manufacturer.MarketingInformation;
         manufacturerToUpdate.LastUpdated = DateTime.Now;
 
         if (manufacturer.StatusId == (int)PublicEnums.ManufacturerStatusEnum.Inactive)
