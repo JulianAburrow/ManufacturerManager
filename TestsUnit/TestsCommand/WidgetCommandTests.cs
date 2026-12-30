@@ -51,6 +51,8 @@ public class WidgetCommandTests
     {
         var widget = _testWidgets[1];
         var newWidgetName = "NewWidgeName";
+        var newWidgetDescription = "New description";
+        var newWidgetMarketingInformation = "New marketing information";
 
         await using (var seedContext = await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
         {
@@ -60,6 +62,8 @@ public class WidgetCommandTests
         }
 
         widget.Name = newWidgetName;
+        widget.Description = newWidgetDescription;
+        widget.MarketingInformation = newWidgetMarketingInformation;
 
         await _widgetCommandHandler.UpdateWidgetAsync(widget);
 
@@ -71,6 +75,8 @@ public class WidgetCommandTests
                 w => w.WidgetId == widget.WidgetId, TestContext.Current.CancellationToken);
 
         updatedWidget.Name.Should().Be(newWidgetName);
+        updatedWidget.Description.Should().Be(newWidgetDescription);
+        updatedWidget.MarketingInformation.Should().Be(newWidgetMarketingInformation);
     }
 
     [Fact]

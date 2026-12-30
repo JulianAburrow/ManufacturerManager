@@ -82,12 +82,15 @@ public class ManufacturerCommandTests
 
         updatedWidget.StatusId.Should().Be((int)PublicEnums.WidgetStatusEnum.Inactive);
     }
+
     [Fact]
     public async Task UpdateManufacturer_UpdatesManufacturer()
     {
         // Arrange
         var manufacturer = _testManufacturers[2];
         var newManufacturerName = "AceWidgets";
+        var newManufacturerDescription = "New description";
+        var newManufacturerMarketingInformation = "New marketing information";
 
         await using (var seedContext =
             await _factory.CreateDbContextAsync(TestContext.Current.CancellationToken))
@@ -100,6 +103,8 @@ public class ManufacturerCommandTests
 
         // Act
         manufacturer.Name = newManufacturerName;
+        manufacturer.Description = newManufacturerDescription;
+        manufacturer.MarketingInformation = newManufacturerMarketingInformation;
 
         await _manufacturerCommandHandler.UpdateManufacturerAsync(manufacturer);
 
@@ -114,6 +119,8 @@ public class ManufacturerCommandTests
                 TestContext.Current.CancellationToken);
 
         updatedManufacturer.Name.Should().Be(newManufacturerName);
+        updatedManufacturer.Description.Should().Be(newManufacturerDescription);
+        updatedManufacturer.MarketingInformation.Should().Be(newManufacturerMarketingInformation);
     }
 
     [Fact]
