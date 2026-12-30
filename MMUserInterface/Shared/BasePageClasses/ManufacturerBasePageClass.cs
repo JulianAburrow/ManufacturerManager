@@ -1,4 +1,6 @@
-﻿namespace MMUserInterface.Shared.BasePageClasses;
+﻿using System.Reflection.Metadata;
+
+namespace MMUserInterface.Shared.BasePageClasses;
 
 public abstract class ManufacturerBasePageClass : BasePageClass
 {
@@ -27,7 +29,18 @@ public abstract class ManufacturerBasePageClass : BasePageClass
     protected void CopyDisplayModelToModel()
     {
         ManufacturerModel.Name = ManufacturerDisplayModel.Name;
+        ManufacturerModel.Description = ManufacturerDisplayModel.Description;
+        ManufacturerModel.MarketingInformation = ManufacturerDisplayModel.MarketingInformation;
         ManufacturerModel.StatusId = ManufacturerDisplayModel.StatusId;
+    }
+
+    protected void CopyModelToDisplayModel()
+    {
+        ManufacturerDisplayModel.ManufacturerId = ManufacturerId;
+        ManufacturerDisplayModel.Name = ManufacturerModel.Name;
+        ManufacturerDisplayModel.Description = ManufacturerModel.Description;
+        ManufacturerDisplayModel.MarketingInformation = ManufacturerModel.MarketingInformation;
+        ManufacturerDisplayModel.StatusId = ManufacturerModel.StatusId;
     }
 
     protected BreadcrumbItem GetManufacturerHomeBreadcrumbItem(bool isDisabled = false)

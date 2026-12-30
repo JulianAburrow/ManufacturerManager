@@ -10,6 +10,10 @@ public class ManufacturerModel
 
     public DateTime? LastUpdated { get; set; }
 
+    public string? Description { get; set; }
+
+    public string? MarketingInformation { get; set; }
+
     public ManufacturerStatusModel Status { get; set; } = null!;
 
     public ICollection<WidgetModel> Widgets { get; set; } = null!;

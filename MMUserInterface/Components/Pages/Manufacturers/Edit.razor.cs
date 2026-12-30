@@ -14,9 +14,8 @@ public partial class Edit
             return;
         }
 
-        ManufacturerDisplayModel.ManufacturerId = ManufacturerId;
-        ManufacturerDisplayModel.Name = ManufacturerModel.Name;
-        ManufacturerDisplayModel.StatusId = ManufacturerModel.StatusId;
+        CopyModelToDisplayModel();
+
         MainLayout.SetHeaderValue("Edit Manufacturer");
 
         _isLoaded = true;

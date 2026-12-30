@@ -29,7 +29,6 @@ public class WidgetQueryHandler(IDbContextFactory<ManufacturerManagerContext> ma
                 CostPrice = w.CostPrice,
                 StockLevel = w.StockLevel,
                 StatusName = w.Status.StatusName,
-                LastUpdated = w.LastUpdated,
             })
         .OrderBy(w => w.Name)
         .AsNoTracking()

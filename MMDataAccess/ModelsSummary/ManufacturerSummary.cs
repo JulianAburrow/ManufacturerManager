@@ -10,6 +10,4 @@ public class ManufacturerSummary
 
     public int WidgetCount { get; init; }
 
-    public DateTime? LastUpdated { get; set; }
-
 }

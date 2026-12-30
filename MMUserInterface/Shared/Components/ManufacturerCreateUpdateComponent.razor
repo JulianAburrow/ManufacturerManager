@@ -7,6 +7,8 @@
         <MudCard>
             <MudCardContent>
                 <MudTextField id="txtName" Label="Name" @bind-Value="ManufacturerDisplayModel.Name" AutoFocus OnlyValidateIfDirty="true" />
+                <MudTextField id="txtDescription" Label="Description" @bind-Value="ManufacturerDisplayModel.Description" Lines="3" />
+                <MudTextField id="txtMarketingInformation" Label="Marketing Information" @bind-Value="ManufacturerDisplayModel.MarketingInformation" Lines="10" />
                 <MudSelect id="ddlStatus" Label="Status" @bind-Value="ManufacturerDisplayModel.StatusId"
                            HelperText="@(ManufacturerDisplayModel.StatusId == 2 && ManufacturerDisplayModel.ManufacturerId > 0 ? "All Widgets for this manufacturer will also have their status set to 'Inactive'" : "")">
                     @foreach (var manufacturerStatus in ManufacturerStatuses)

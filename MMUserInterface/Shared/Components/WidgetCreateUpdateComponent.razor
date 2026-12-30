@@ -17,6 +17,8 @@
                         </MudSelectItem>
                     }
                 </MudSelect>
+                <MudTextField id="txtDescription" Label="Description" @bind-Value="WidgetDisplayModel.Description" Lines="3" />
+                <MudTextField id="txtMarketingInformation" Label="Marketing Information" @bind-Value="WidgetDisplayModel.MarketingInformation" Lines="10" />
                 <MudSelect id="ddlColour"
                            Label="Colour"
                            @bind-Value="WidgetDisplayModel.ColourId"

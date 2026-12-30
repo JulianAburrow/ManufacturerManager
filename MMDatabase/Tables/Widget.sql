@@ -8,6 +8,8 @@
 	CostPrice DECIMAL(18,2) NOT NULL,
 	RetailPrice DECIMAL(18,2) NOT NULL,
 	StockLevel INT NOT NULL,
+	Description NVARCHAR(500) NULL,
+	MarketingInformation NVARCHAR(MAX) NULL,
 	LastUpdated DATETIME2 NULL,
 	CONSTRAINT PK_Widget PRIMARY KEY (WidgetId),
 	CONSTRAINT FK_Widget_Manufacturer FOREIGN KEY (ManufacturerId)

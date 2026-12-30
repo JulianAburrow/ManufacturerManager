@@ -32,5 +32,11 @@ public class WidgetDisplayModel
     [Display(Name = "Stock Level")]
     public int StockLevel {  get; set; }
 
+    [StringLength(500, ErrorMessage = "{0} cannot be more than {1} characters")]
+    public string? Description { get; set; }
+
+    [Display(Name = "Marketing Information")]
+    public string? MarketingInformation { get; set; }
+
     public ManufacturerModel Manufacturer { get; set; } = null!;
 }

@@ -11,4 +11,10 @@ public class ManufacturerDisplayModel
     [Range(1, int.MaxValue, ErrorMessage = "{0} is required")]
     [Display(Name = "Status")]
     public int StatusId { get; set; }
+
+    [StringLength(500, ErrorMessage = "{0} cannot be more than {1} characters")]
+    public string? Description { get; set; }
+
+    [Display(Name = "Marketing Information")]
+    public string? MarketingInformation {  get; set; }
 }
