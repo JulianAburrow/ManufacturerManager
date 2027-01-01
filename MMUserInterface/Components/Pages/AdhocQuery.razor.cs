@@ -115,7 +115,6 @@ public partial class AdhocQuery
         {
             IsThinking = false;
             await GetLastXSuccessfulAdhocQueries();
-            StateHasChanged();
         }
     }
 

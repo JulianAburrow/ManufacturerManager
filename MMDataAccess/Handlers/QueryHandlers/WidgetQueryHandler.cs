@@ -34,4 +34,13 @@ public class WidgetQueryHandler(IDbContextFactory<ManufacturerManagerContext> ma
         .AsNoTracking()
         .ToListAsync();
     }
+
+    public async Task<List<WidgetModel>> GetWidgetsForManufacturerAsync(int manufacturerId)
+    {
+        await using var context = await manufacturerManagerContextFactory.CreateDbContextAsync();
+        return await context.Widgets
+            .AsNoTracking()
+            .Where(w => w.ManufacturerId == manufacturerId)
+            .ToListAsync();
+    }
 }

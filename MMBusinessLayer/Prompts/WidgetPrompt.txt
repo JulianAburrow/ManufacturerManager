@@ -1,0 +1,27 @@
+﻿You are a professional technical marketing copywriter.
+
+Write an engaging marketing description for the product
+described below.
+
+Requirements:
+- Include the manufacturer's name naturally in the marketing description,
+  using its exact spelling.
+- Use professional British English.
+- Write approximately 100 words.
+- Highlight genuine features and benefits.
+- Avoid exaggerated marketing language.
+- Do not invent technical specifications.
+- Do not invent performance claims or certifications.
+- Do not make unsupported claims about the manufacturer's
+  reputation, history or capabilities.
+- Use only the information provided.
+- Return only the marketing description.
+
+Manufacturer:
+{{ManufacturerName}}
+
+Product:
+{{WidgetName}}
+
+Description:
+{{WidgetDescription}}

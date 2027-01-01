@@ -41,4 +41,17 @@ public partial class View
             GetCustomBreadcrumbItem(ViewTextForBreadcrumb),
         });
     }
+
+    private async Task CopyMarketingInformation()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", ManufacturerModel.MarketingInformation);
+            Snackbar.Add("Marketing Information copied to clipboard", Severity.Success);
+        }
+        catch
+        {
+            Snackbar.Add("Marketing Information could not be copied to clipboard", Severity.Error);
+        }
+    }
 }

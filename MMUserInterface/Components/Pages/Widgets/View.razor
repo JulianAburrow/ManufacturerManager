@@ -38,6 +38,16 @@
                                Href=@($"/widget/edit/{WidgetModel.WidgetId}")>
                         Edit
                     </MudButton>
+                    
+                    @if (WidgetModel.MarketingInformation is not null)
+                    {
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   StartIcon="@Icons.Material.Filled.ContentCopy"
+                                   OnClick="CopyMarketingInformation">
+                            Copy Marketing Information
+                        </MudButton>
+                    }
 
                     <MudButton Variant="Variant.Outlined"
                                Color="Color.Default"
