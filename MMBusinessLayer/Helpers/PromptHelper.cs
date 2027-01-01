@@ -14,6 +14,12 @@ public static class PromptHelper
             case PromptEnum.SqlPrompt:
                 fileName = "SqlPrompt.txt";
                 break;
+            case PromptEnum.ManufacturerPrompt:
+                fileName = "ManufacturerPrompt.txt";
+                break;
+            case PromptEnum.WidgetPrompt:
+                fileName = "WidgetPrompt.txt";
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(prompt), prompt, "Unknown prompt type");
         }

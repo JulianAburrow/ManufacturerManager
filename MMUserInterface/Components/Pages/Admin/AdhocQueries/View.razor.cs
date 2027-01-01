@@ -30,7 +30,14 @@ public partial class View
 
     private async Task CopySql()
     {
-        await JS.InvokeVoidAsync("navigator.clipboard.writeText", AdhocQueryModel.SqlReturned);
-        Snackbar.Add("SQL copied to clipboard", Severity.Success);
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", AdhocQueryModel.SqlReturned);
+            Snackbar.Add("SQL copied to clipboard", Severity.Success);
+        }
+        catch
+        {
+            Snackbar.Add("SQL could not be copied to clipboard", Severity.Error);
+        }
     }
 }

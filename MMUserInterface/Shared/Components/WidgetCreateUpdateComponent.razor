@@ -19,6 +19,28 @@
                 </MudSelect>
                 <MudTextField id="txtDescription" Label="Description" @bind-Value="WidgetDisplayModel.Description" Lines="3" />
                 <MudTextField id="txtMarketingInformation" Label="Marketing Information" @bind-Value="WidgetDisplayModel.MarketingInformation" Lines="10" />
+                <MudButton Color="Color.Primary"
+                           Variant="Variant.Filled"
+                           Disabled="@IsGenerating"
+                           OnClick="GenerateMarketingInformationAsync">
+                    @(IsGenerating ? "Generating..." : "Generate Marketing Information")
+                </MudButton>
+
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Default"
+                           OnClick="OnCancelClicked"
+                           Disabled="!IsGenerating"
+                           StartIcon="@Icons.Material.Outlined.Cancel">
+                    Cancel Generation
+                </MudButton>
+
+                @if (MessageToDisplay is not null)
+                {
+                    <MudAlert Severity="Severity.Error" Elevation="0" Variant="Variant.Filled" Class="mb-4">
+                        @MessageToDisplay
+                    </MudAlert>
+                }
+
                 <MudSelect id="ddlColour"
                            Label="Colour"
                            @bind-Value="WidgetDisplayModel.ColourId"

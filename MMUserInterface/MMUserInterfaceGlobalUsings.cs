@@ -14,6 +14,7 @@ global using MMDataAccess.Interfaces.QueryHandlers;
 global using MMDataAccess.MCP;
 global using MMDataAccess.Models;
 global using MMDataAccess.ModelsSummary;
+global using MMDataAccess.Services;
 global using MMUserInterface.Components;
 global using MMUserInterface.Components.Layout;
 global using MMUserInterface.Endpoints;

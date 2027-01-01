@@ -9,6 +9,28 @@
                 <MudTextField id="txtName" Label="Name" @bind-Value="ManufacturerDisplayModel.Name" AutoFocus OnlyValidateIfDirty="true" />
                 <MudTextField id="txtDescription" Label="Description" @bind-Value="ManufacturerDisplayModel.Description" Lines="3" />
                 <MudTextField id="txtMarketingInformation" Label="Marketing Information" @bind-Value="ManufacturerDisplayModel.MarketingInformation" Lines="10" />
+                <MudButton Color="Color.Primary"
+                           Variant="Variant.Filled"
+                           Disabled="@IsGenerating"
+                           OnClick="GenerateMarketingInformationAsync">
+                    @(IsGenerating ? "Generating..." : "Generate Marketing Information")
+                </MudButton>
+                
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Default"
+                           OnClick="OnCancelClicked"
+                           Disabled="!IsGenerating"
+                           StartIcon="@Icons.Material.Outlined.Cancel">
+                    Cancel Generation
+                </MudButton>
+
+                @if (MessageToDisplay is not null)
+                {
+                    <MudAlert Severity="Severity.Error" Elevation="0" Variant="Variant.Filled" Class="mb-4">
+                        @MessageToDisplay
+                    </MudAlert>
+                }
+
                 <MudSelect id="ddlStatus" Label="Status" @bind-Value="ManufacturerDisplayModel.StatusId"
                            HelperText="@(ManufacturerDisplayModel.StatusId == 2 && ManufacturerDisplayModel.ManufacturerId > 0 ? "All Widgets for this manufacturer will also have their status set to 'Inactive'" : "")">
                     @foreach (var manufacturerStatus in ManufacturerStatuses)

@@ -33,16 +33,16 @@ public class OllamaService : ILlmClient
                 stream = useStreaming
             };
 
-            var response = await _http.PostAsJsonAsync($"{SharedValues.ApiAddress}/generate", request);
+            var response = await _http.PostAsJsonAsync($"{SharedValues.ApiAddress}/generate", request, cancellationToken);
             response.EnsureSuccessStatusCode();
 
-            using var stream = await response.Content.ReadAsStreamAsync();
+            using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var reader = new StreamReader(stream);
 
             var outputBuilder = new StringBuilder();
             string? line;
 
-            while ((line = await reader.ReadLineAsync()) != null)
+            while ((line = await reader.ReadLineAsync(cancellationToken)) != null)
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
 
@@ -54,23 +54,27 @@ public class OllamaService : ILlmClient
                         outputBuilder.Append(fragment.Response);
                     }
                 }
-                catch
+                catch (JsonException)
                 {
-                    // swallow malformed fragments
+                    // log fragment if necessary
                 }
             }
 
             return outputBuilder.Length > 0
                 ? StripCodeFences(outputBuilder.ToString())
-                : "No response received.";
+                : "REFUSAL :No response received.";
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
         }
         catch (HttpRequestException)
         {
-            return "REFUSAL: Unable to retrieve available models. Please ensure that Ollama is installed and running and that at least one LLM is present.";
+            return "REFUSAL: Unable to communicate with the Ollama server.";
         }
         catch (Exception)
         {
-            return "REFUSAL: Unable to retrieve available models. Please ensure that Ollama is installed and running and that at least one LLM is present.";
+            return "REFUSAL: An unexpected error occurred while generating the response.";
         }
     }
 

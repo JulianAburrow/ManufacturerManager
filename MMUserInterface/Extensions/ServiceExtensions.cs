@@ -45,6 +45,7 @@ public static class ServiceExtensions
         services.AddTransient<IWidgetCommandHandler, WidgetCommandHandler>();
         services.AddTransient<IWidgetQueryHandler, WidgetQueryHandler>();
         services.AddTransient<IWidgetStatusQueryHandler, WidgetStatusQueryHandler>();
+        services.AddTransient<IMarketingContentService, MarketingContentService>();
         services.AddSingleton<McpSqlExecutor>();
         services.AddTransient<INaturalLanguageService, NaturalLanguageService>();
 
